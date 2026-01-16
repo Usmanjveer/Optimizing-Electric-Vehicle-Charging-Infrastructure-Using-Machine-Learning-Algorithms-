@@ -1,0 +1,2 @@
+SVM proxy accuracy: 0.6000
+Labels are rule-based suitability proxies, not ground truth.

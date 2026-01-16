@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f1f4d009e3313bf69a650fcf60eef8fb {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_f1f4d009e3313bf69a650fcf60eef8fb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f1f4d009e3313bf69a650fcf60eef8fb = L.map(
+                "map_f1f4d009e3313bf69a650fcf60eef8fb",
+                {
+                    center: [54.6872, 25.2797],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6f7b57660015617bcd372e91e17e7255 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6f7b57660015617bcd372e91e17e7255.addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+    var color_map_12b094bf7a3d42f98a58ae8d685b7f50 = {};
+
+    
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.color = d3.scale.threshold()
+              .domain([0.0, 0.0020040080158268366, 0.004008016031653673, 0.00601202404748051, 0.008016032063307347, 0.010020040079134184, 0.01202404809496102, 0.014028056110787859, 0.016032064126614693, 0.01803607214244153, 0.02004008015826837, 0.022044088174095203, 0.02404809618992204, 0.026052104205748876, 0.028056112221575717, 0.03006012023740255, 0.032064128253229386, 0.03406813626905623, 0.03607214428488306, 0.038076152300709896, 0.04008016031653674, 0.04208416833236357, 0.04408817634819041, 0.04609218436401725, 0.04809619237984408, 0.050100200395670924, 0.05210420841149775, 0.05410821642732459, 0.056112224443151434, 0.05811623245897827, 0.0601202404748051, 0.06212424849063194, 0.06412825650645877, 0.06613226452228561, 0.06813627253811246, 0.07014028055393928, 0.07214428856976612, 0.07414829658559297, 0.07615230460141979, 0.07815631261724665, 0.08016032063307348, 0.0821643286489003, 0.08416833666472714, 0.08617234468055399, 0.08817635269638081, 0.09018036071220766, 0.0921843687280345, 0.09418837674386134, 0.09619238475968817, 0.098196392775515, 0.10020040079134185, 0.10220440880716868, 0.1042084168229955, 0.10621242483882236, 0.10821643285464919, 0.11022044087047603, 0.11222444888630287, 0.1142284569021297, 0.11623246491795654, 0.11823647293378338, 0.1202404809496102, 0.12224448896543705, 0.12424849698126388, 0.12625250499709073, 0.12825651301291754, 0.13026052102874439, 0.13226452904457123, 0.13426853706039807, 0.1362725450762249, 0.13827655309205175, 0.14028056110787857, 0.1422845691237054, 0.14428857713953225, 0.1462925851553591, 0.14829659317118593, 0.15030060118701277, 0.15230460920283959, 0.15430861721866643, 0.1563126252344933, 0.1583166332503201, 0.16032064126614695, 0.1623246492819738, 0.1643286572978006, 0.16633266531362748, 0.1683366733294543, 0.17034068134528113, 0.17234468936110797, 0.17434869737693479, 0.17635270539276163, 0.1783567134085885, 0.1803607214244153, 0.18236472944024215, 0.184368737456069, 0.1863727454718958, 0.18837675348772268, 0.19038076150354952, 0.19238476951937633, 0.19438877753520317, 0.19639278555103, 0.19839679356685685, 0.2004008015826837, 0.2024048095985105, 0.20440881761433735, 0.2064128256301642, 0.208416833645991, 0.21042084166181788, 0.21242484967764472, 0.21442885769347153, 0.21643286570929837, 0.2184368737251252, 0.22044088174095205, 0.2224448897567789, 0.22444889777260574, 0.22645290578843255, 0.2284569138042594, 0.23046092182008626, 0.23246492983591308, 0.23446893785173992, 0.23647294586756676, 0.23847695388339357, 0.2404809618992204, 0.24248496991504725, 0.2444889779308741, 0.24649298594670094, 0.24849699396252775, 0.2505010019783546, 0.25250500999418146, 0.25450901801000825, 0.2565130260258351, 0.25851703404166193, 0.26052104205748877, 0.2625250500733156, 0.26452905808914245, 0.2665330661049693, 0.26853707412079614, 0.270541082136623, 0.2725450901524498, 0.27454909816827666, 0.2765531061841035, 0.27855711419993034, 0.28056112221575713, 0.28256513023158397, 0.2845691382474108, 0.28657314626323765, 0.2885771542790645, 0.2905811622948914, 0.2925851703107182, 0.294589178326545, 0.29659318634237186, 0.2985971943581987, 0.30060120237402554, 0.30260521038985233, 0.30460921840567917, 0.306613226421506, 0.30861723443733285, 0.31062124245315975, 0.3126252504689866, 0.3146292584848134, 0.3166332665006402, 0.31863727451646706, 0.3206412825322939, 0.32264529054812074, 0.3246492985639476, 0.32665330657977437, 0.3286573145956012, 0.33066132261142805, 0.33266533062725495, 0.3346693386430818, 0.3366733466589086, 0.3386773546747354, 0.34068136269056226, 0.3426853707063891, 0.34468937872221594, 0.3466933867380428, 0.34869739475386957, 0.3507014027696964, 0.35270541078552325, 0.35470941880135015, 0.356713426817177, 0.35871743483300383, 0.3607214428488306, 0.36272545086465746, 0.3647294588804843, 0.36673346689631114, 0.368737474912138, 0.37074148292796477, 0.3727454909437916, 0.3747494989596185, 0.37675350697544535, 0.3787575149912722, 0.38076152300709903, 0.3827655310229258, 0.38476953903875266, 0.3867735470545795, 0.38877755507040634, 0.3907815630862332, 0.39278557110206, 0.3947895791178868, 0.3967935871337137, 0.39879759514954055, 0.4008016031653674, 0.40280561118119423, 0.404809619197021, 0.40681362721284786, 0.4088176352286747, 0.41082164324450154, 0.4128256512603284, 0.4148296592761552, 0.416833667291982, 0.4188376753078089, 0.42084168332363575, 0.4228456913394626, 0.42484969935528943, 0.4268537073711163, 0.42885771538694306, 0.4308617234027699, 0.43286573141859674, 0.4348697394344236, 0.4368737474502504, 0.4388777554660773, 0.4408817634819041, 0.44288577149773095, 0.4448897795135578, 0.44689378752938463, 0.4488977955452115, 0.45090180356103826, 0.4529058115768651, 0.45490981959269194, 0.4569138276085188, 0.4589178356243456, 0.4609218436401725, 0.4629258516559993, 0.46492985967182615, 0.466933867687653, 0.46893787570347983, 0.4709418837193067, 0.4729458917351335, 0.4749498997509603, 0.47695390776678714, 0.478957915782614, 0.4809619237984408, 0.4829659318142677, 0.4849699398300945, 0.48697394784592135, 0.4889779558617482, 0.49098196387757503, 0.4929859718934019, 0.4949899799092287, 0.4969939879250555, 0.49899799594088234, 0.5010020039567092, 0.503006011972536, 0.5050100199883629, 0.5070140280041897, 0.5090180360200165, 0.5110220440358434, 0.5130260520516702, 0.5150300600674971, 0.5170340680833239, 0.5190380760991508, 0.5210420841149775, 0.5230460921308044, 0.5250501001466312, 0.527054108162458, 0.5290581161782849, 0.5310621241941117, 0.5330661322099386, 0.5350701402257654, 0.5370741482415923, 0.5390781562574192, 0.541082164273246, 0.5430861722890729, 0.5450901803048996, 0.5470941883207265, 0.5490981963365533, 0.5511022043523801, 0.553106212368207, 0.5551102203840338, 0.5571142283998607, 0.5591182364156875, 0.5611222444315143, 0.5631262524473412, 0.5651302604631679, 0.5671342684789948, 0.5691382764948216, 0.5711422845106484, 0.5731462925264753, 0.5751503005423021, 0.577154308558129, 0.5791583165739559, 0.5811623245897828, 0.5831663326056096, 0.5851703406214364, 0.5871743486372633, 0.58917835665309, 0.5911823646689169, 0.5931863726847437, 0.5951903807005705, 0.5971943887163974, 0.5991983967322242, 0.6012024047480511, 0.6032064127638779, 0.6052104207797047, 0.6072144287955316, 0.6092184368113583, 0.6112224448271852, 0.613226452843012, 0.6152304608588389, 0.6172344688746657, 0.6192384768904925, 0.6212424849063195, 0.6232464929221463, 0.6252505009379732, 0.6272545089538, 0.6292585169696268, 0.6312625249854537, 0.6332665330012804, 0.6352705410171073, 0.6372745490329341, 0.6392785570487609, 0.6412825650645878, 0.6432865730804146, 0.6452905810962415, 0.6472945891120683, 0.6492985971278952, 0.651302605143722, 0.6533066131595487, 0.6553106211753756, 0.6573146291912024, 0.6593186372070293, 0.6613226452228561, 0.6633266532386829, 0.6653306612545099, 0.6673346692703367, 0.6693386772861636, 0.6713426853019904, 0.6733466933178172, 0.675350701333644, 0.6773547093494708, 0.6793587173652977, 0.6813627253811245, 0.6833667333969514, 0.6853707414127782, 0.687374749428605, 0.6893787574444319, 0.6913827654602587, 0.6933867734760856, 0.6953907814919124, 0.6973947895077391, 0.699398797523566, 0.7014028055393928, 0.7034068135552197, 0.7054108215710465, 0.7074148295868734, 0.7094188376027003, 0.7114228456185271, 0.713426853634354, 0.7154308616501808, 0.7174348696660077, 0.7194388776818345, 0.7214428856976612, 0.7234468937134881, 0.7254509017293149, 0.7274549097451418, 0.7294589177609686, 0.7314629257767954, 0.7334669337926223, 0.7354709418084491, 0.737474949824276, 0.7394789578401028, 0.7414829658559295, 0.7434869738717564, 0.7454909818875832, 0.7474949899034101, 0.749498997919237, 0.7515030059350639, 0.7535070139508907, 0.7555110219667175, 0.7575150299825444, 0.7595190379983712, 0.7615230460141981, 0.7635270540300249, 0.7655310620458516, 0.7675350700616785, 0.7695390780775053, 0.7715430860933322, 0.773547094109159, 0.7755511021249858, 0.7775551101408127, 0.7795591181566395, 0.7815631261724664, 0.7835671341882932, 0.78557114220412, 0.7875751502199468, 0.7895791582357736, 0.7915831662516005, 0.7935871742674274, 0.7955911822832543, 0.7975951902990811, 0.7995991983149079, 0.8016032063307348, 0.8036072143465616, 0.8056112223623885, 0.8076152303782153, 0.809619238394042, 0.8116232464098689, 0.8136272544256957, 0.8156312624415226, 0.8176352704573494, 0.8196392784731763, 0.8216432864890031, 0.8236472945048299, 0.8256513025206568, 0.8276553105364836, 0.8296593185523105, 0.8316633265681372, 0.833667334583964, 0.835671342599791, 0.8376753506156178, 0.8396793586314447, 0.8416833666472715, 0.8436873746630983, 0.8456913826789252, 0.847695390694752, 0.8496993987105789, 0.8517034067264057, 0.8537074147422326, 0.8557114227580593, 0.8577154307738861, 0.859719438789713, 0.8617234468055398, 0.8637274548213667, 0.8657314628371935, 0.8677354708530203, 0.8697394788688472, 0.871743486884674, 0.8737474949005009, 0.8757515029163276, 0.8777555109321546, 0.8797595189479814, 0.8817635269638082, 0.8837675349796351, 0.8857715429954619, 0.8877755510112888, 0.8897795590271156, 0.8917835670429424, 0.8937875750587693, 0.895791583074596, 0.897795591090423, 0.8997995991062497, 0.9018036071220765, 0.9038076151379034, 0.9058116231537302, 0.9078156311695571, 0.9098196391853839, 0.9118236472012108, 0.9138276552170376, 0.9158316632328644, 0.9178356712486913, 0.919839679264518, 0.921843687280345, 0.9238476952961718, 0.9258517033119986, 0.9278557113278255, 0.9298597193436523, 0.9318637273594792, 0.933867735375306, 0.9358717433911328, 0.9378757514069597, 0.9398797594227865, 0.9418837674386134, 0.9438877754544401, 0.945891783470267, 0.9478957914860938, 0.9498997995019206, 0.9519038075177475, 0.9539078155335743, 0.9559118235494012, 0.957915831565228, 0.9599198395810548, 0.9619238475968817, 0.9639278556127086, 0.9659318636285354, 0.9679358716443622, 0.969939879660189, 0.9719438876760159, 0.9739478956918427, 0.9759519037076696, 0.9779559117234964, 0.9799599197393233, 0.9819639277551501, 0.9839679357709769, 0.9859719437868038, 0.9879759518026305, 0.9899799598184574, 0.9919839678342842, 0.993987975850111, 0.9959919838659379, 0.9979959918817647, 0.9999999998975916])
+              .range(['#ddddddff', '#ddddddff', '#ddddddff', '#dcdcdcff', '#dcdcdcff', '#dcdcdcff', '#dbdbdbff', '#dbdbdbff', '#dbdbdbff', '#dadadaff', '#dadadaff', '#dadadaff', '#d9d9d9ff', '#d9d9d9ff', '#d9d9d9ff', '#d8d8d8ff', '#d8d8d8ff', '#d8d8d8ff', '#d7d7d7ff', '#d7d7d7ff', '#d7d7d7ff', '#d6d6d6ff', '#d6d6d6ff', '#d6d6d6ff', '#d5d5d5ff', '#d5d5d5ff', '#d4d4d4ff', '#d4d4d4ff', '#d4d4d4ff', '#d3d3d3ff', '#d3d3d3ff', '#d3d3d3ff', '#d2d2d2ff', '#d2d2d2ff', '#d2d2d2ff', '#d1d1d1ff', '#d1d1d1ff', '#d1d1d1ff', '#d0d0d0ff', '#d0d0d0ff', '#d0d0d0ff', '#cfcfcfff', '#cfcfcfff', '#cfcfcfff', '#cececeff', '#cececeff', '#cececeff', '#cdcdcdff', '#cdcdcdff', '#cdcdcdff', '#ccccccff', '#ccccccff', '#ccccccff', '#cbcbcbff', '#cbcbcbff', '#cbcbcbff', '#cacacaff', '#cacacaff', '#cacacaff', '#c9c9c9ff', '#c9c9c9ff', '#c9c9c9ff', '#c8c8c8ff', '#c8c8c8ff', '#c7c7c7ff', '#c7c7c7ff', '#c7c7c7ff', '#c6c6c6ff', '#c6c6c6ff', '#c6c6c6ff', '#c5c5c5ff', '#c5c5c5ff', '#c5c5c5ff', '#c4c4c4ff', '#c4c4c4ff', '#c4c4c4ff', '#c3c3c3ff', '#c3c3c3ff', '#c3c3c3ff', '#c2c2c2ff', '#c2c2c2ff', '#c2c2c2ff', '#c1c1c1ff', '#c1c1c1ff', '#c1c1c1ff', '#c0c0c0ff', '#c0c0c0ff', '#c0c0c0ff', '#bfbfbfff', '#bfbfbfff', '#bfbfbfff', '#bebebeff', '#bebebeff', '#bebebeff', '#bdbdbdff', '#bdbdbdff', '#bdbdbdff', '#bcbcbcff', '#bcbcbcff', '#bcbcbcff', '#bbbbbbff', '#bbbbbbff', '#bababaff', '#bababaff', '#bababaff', '#b9b9b9ff', '#b9b9b9ff', '#b9b9b9ff', '#b8b8b8ff', '#b8b8b8ff', '#b8b8b8ff', '#b7b7b7ff', '#b7b7b7ff', '#b7b7b7ff', '#b6b6b6ff', '#b6b6b6ff', '#b6b6b6ff', '#b5b5b5ff', '#b5b5b5ff', '#b5b5b5ff', '#b4b4b4ff', '#b4b4b4ff', '#b4b4b4ff', '#b3b3b3ff', '#b3b3b3ff', '#b3b3b3ff', '#b2b2b2ff', '#b2b2b2ff', '#b2b2b2ff', '#b1b1b1ff', '#b1b1b1ff', '#b1b1b1ff', '#b0b0b0ff', '#b0b0b0ff', '#b0b0b0ff', '#afafafff', '#afafafff', '#afafafff', '#aeaeaeff', '#aeaeaeff', '#adadadff', '#adadadff', '#adadadff', '#acacacff', '#acacacff', '#acacacff', '#abababff', '#abababff', '#abababff', '#aaaaaaff', '#aaaaaaff', '#aaaaaaff', '#a9a9a9ff', '#a9a9a9ff', '#a9a9a9ff', '#a8a8a8ff', '#a8a8a8ff', '#a8a8a8ff', '#a7a7a7ff', '#a7a7a7ff', '#a7a7a7ff', '#a6a6a6ff', '#a6a6a6ff', '#a6a6a6ff', '#a5a5a5ff', '#a5a5a5ff', '#a5a5a5ff', '#a4a4a4ff', '#a4a4a4ff', '#a4a4a4ff', '#a3a3a3ff', '#a3a3a3ff', '#a3a3a3ff', '#a2a2a2ff', '#a2a2a2ff', '#a2a2a2ff', '#a1a1a1ff', '#a1a1a1ff', '#a0a0a0ff', '#a0a0a0ff', '#a0a0a0ff', '#9f9f9fff', '#9f9f9fff', '#9f9f9fff', '#9e9e9eff', '#9e9e9eff', '#9e9e9eff', '#9d9d9dff', '#9d9d9dff', '#9d9d9dff', '#9c9c9cff', '#9c9c9cff', '#9c9c9cff', '#9b9b9bff', '#9b9b9bff', '#9b9b9bff', '#9a9a9aff', '#9a9a9aff', '#9a9a9aff', '#999999ff', '#999999ff', '#999999ff', '#989898ff', '#989898ff', '#989898ff', '#979797ff', '#979797ff', '#979797ff', '#969696ff', '#969696ff', '#969696ff', '#959595ff', '#959595ff', '#959595ff', '#949494ff', '#949494ff', '#939393ff', '#939393ff', '#939393ff', '#929292ff', '#929292ff', '#929292ff', '#919191ff', '#919191ff', '#919191ff', '#909090ff', '#909090ff', '#909090ff', '#8f8f8fff', '#8f8f8fff', '#8f8f8fff', '#8e8e8eff', '#8e8e8eff', '#8e8e8eff', '#8d8d8dff', '#8d8d8dff', '#8d8d8dff', '#8c8c8cff', '#8c8c8cff', '#8c8c8cff', '#8b8b8bff', '#8b8b8bff', '#8b8b8bff', '#8a8a8aff', '#8a8a8aff', '#8a8a8aff', '#898989ff', '#898989ff', '#898989ff', '#888888ff', '#888888ff', '#888787ff', '#888787ff', '#888686ff', '#888686ff', '#888585ff', '#888484ff', '#888484ff', '#888383ff', '#888383ff', '#888282ff', '#888282ff', '#888181ff', '#888181ff', '#888080ff', '#888080ff', '#887f7fff', '#887e7eff', '#887e7eff', '#887d7dff', '#887d7dff', '#887c7cff', '#887c7cff', '#887b7bff', '#887b7bff', '#887a7aff', '#887a7aff', '#887979ff', '#887878ff', '#887878ff', '#887777ff', '#887777ff', '#887676ff', '#887676ff', '#887575ff', '#887575ff', '#887474ff', '#887474ff', '#887373ff', '#897272ff', '#897272ff', '#897171ff', '#897171ff', '#897070ff', '#897070ff', '#896f6fff', '#896f6fff', '#896e6eff', '#896d6dff', '#896d6dff', '#896c6cff', '#896c6cff', '#896b6bff', '#896b6bff', '#896a6aff', '#896a6aff', '#896969ff', '#896969ff', '#896868ff', '#896767ff', '#896767ff', '#896666ff', '#896666ff', '#896565ff', '#896565ff', '#896464ff', '#896464ff', '#896363ff', '#896363ff', '#896262ff', '#896161ff', '#896161ff', '#896060ff', '#896060ff', '#895f5fff', '#895f5fff', '#895e5eff', '#895e5eff', '#895d5dff', '#895d5dff', '#895c5cff', '#895b5bff', '#895b5bff', '#895a5aff', '#895a5aff', '#895959ff', '#895959ff', '#895858ff', '#895858ff', '#895757ff', '#895757ff', '#895656ff', '#895555ff', '#895555ff', '#895454ff', '#895454ff', '#895353ff', '#895353ff', '#895252ff', '#895252ff', '#895151ff', '#895050ff', '#895050ff', '#894f4fff', '#894f4fff', '#894e4eff', '#894e4eff', '#894d4dff', '#894d4dff', '#894c4cff', '#894c4cff', '#894b4bff', '#894a4aff', '#894a4aff', '#894949ff', '#894949ff', '#894848ff', '#894848ff', '#894747ff', '#894747ff', '#894646ff', '#894646ff', '#8a4545ff', '#8a4444ff', '#8a4444ff', '#8a4343ff', '#8a4343ff', '#8a4242ff', '#8a4242ff', '#8a4141ff', '#8a4141ff', '#8a4040ff', '#8a4040ff', '#8a3f3fff', '#8a3e3eff', '#8a3e3eff', '#8a3d3dff', '#8a3d3dff', '#8a3c3cff', '#8a3c3cff', '#8a3b3bff', '#8a3b3bff', '#8a3a3aff', '#8a3a3aff', '#8a3939ff', '#8a3838ff', '#8a3838ff', '#8a3737ff', '#8a3737ff', '#8a3636ff', '#8a3636ff', '#8a3535ff', '#8a3535ff', '#8a3434ff', '#8a3333ff', '#8a3333ff', '#8a3232ff', '#8a3232ff', '#8a3131ff', '#8a3131ff', '#8a3030ff', '#8a3030ff', '#8a2f2fff', '#8a2f2fff', '#8a2e2eff', '#8a2d2dff', '#8a2d2dff', '#8a2c2cff', '#8a2c2cff', '#8a2b2bff', '#8a2b2bff', '#8a2a2aff', '#8a2a2aff', '#8a2929ff', '#8a2929ff', '#8a2828ff', '#8a2727ff', '#8a2727ff', '#8a2626ff', '#8a2626ff', '#8a2525ff', '#8a2525ff', '#8a2424ff', '#8a2424ff', '#8a2323ff', '#8a2323ff', '#8a2222ff', '#8a2121ff', '#8a2121ff', '#8a2020ff', '#8a2020ff', '#8a1f1fff', '#8a1f1fff', '#8a1e1eff', '#8a1e1eff', '#8a1d1dff', '#8a1d1dff', '#8a1c1cff', '#8a1b1bff', '#8a1b1bff', '#8a1a1aff', '#8a1a1aff', '#8a1919ff', '#8a1919ff', '#8b1818ff', '#8b1818ff', '#8b1717ff', '#8b1616ff', '#8b1616ff', '#8b1515ff', '#8b1515ff', '#8b1414ff', '#8b1414ff', '#8b1313ff', '#8b1313ff', '#8b1212ff', '#8b1212ff', '#8b1111ff', '#8b1010ff', '#8b1010ff', '#8b0f0fff', '#8b0f0fff', '#8b0e0eff', '#8b0e0eff', '#8b0d0dff', '#8b0d0dff', '#8b0c0cff', '#8b0c0cff', '#8b0b0bff', '#8b0a0aff', '#8b0a0aff', '#8b0909ff', '#8b0909ff', '#8b0808ff', '#8b0808ff', '#8b0707ff', '#8b0707ff', '#8b0606ff', '#8b0606ff', '#8b0505ff', '#8b0404ff', '#8b0404ff', '#8b0303ff', '#8b0303ff', '#8b0202ff', '#8b0202ff', '#8b0101ff', '#8b0101ff', '#8b0000ff', '#8b0000ff']);
+    
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.x = d3.scale.linear()
+              .domain([0.0, 0.9999999998975916])
+              .range([0, 450 - 50]);
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.legend = L.control({position: 'topright'});
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.legend.addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.xAxis = d3.svg.axis()
+        .scale(color_map_12b094bf7a3d42f98a58ae8d685b7f50.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 0.4999999999487958, 0.9999999998975916]);
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.g = color_map_12b094bf7a3d42f98a58ae8d685b7f50.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.g.selectAll("rect")
+        .data(color_map_12b094bf7a3d42f98a58ae8d685b7f50.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_12b094bf7a3d42f98a58ae8d685b7f50.x(color_map_12b094bf7a3d42f98a58ae8d685b7f50.color.domain()[i - 1]) : color_map_12b094bf7a3d42f98a58ae8d685b7f50.x.range()[0],
+            x1: i < color_map_12b094bf7a3d42f98a58ae8d685b7f50.color.domain().length ? color_map_12b094bf7a3d42f98a58ae8d685b7f50.x(color_map_12b094bf7a3d42f98a58ae8d685b7f50.color.domain()[i]) : color_map_12b094bf7a3d42f98a58ae8d685b7f50.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_12b094bf7a3d42f98a58ae8d685b7f50.g.call(color_map_12b094bf7a3d42f98a58ae8d685b7f50.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("ANN-estimated EV Charging Demand");
+    
+            var circle_marker_89de016f6e4e2050eafe01c18b4a5964 = L.circleMarker(
+                [54.7355049, 25.40303475],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_ba79de6781a99d0f81583a35771f7bb2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17b2dad53ea7870fccede32acaf3ed2e = $(`<div id="html_17b2dad53ea7870fccede32acaf3ed2e" style="width: 100.0%; height: 100.0%;"><b>Cluster 7</b><br>ANN demand score: 1.000<br>POIs: 8<br>Deployment phase: Phase 1</div>`)[0];
+                popup_ba79de6781a99d0f81583a35771f7bb2.setContent(html_17b2dad53ea7870fccede32acaf3ed2e);
+            
+        
+
+        circle_marker_89de016f6e4e2050eafe01c18b4a5964.bindPopup(popup_ba79de6781a99d0f81583a35771f7bb2)
+        ;
+
+        
+    
+    
+            var circle_marker_f2417617bb6f5e893d727bc599729230 = L.circleMarker(
+                [54.6873928625, 25.3576631875],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_34b5e661e65b7ff4a94502a0189e7d89 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c5839673185ca98b5ab21e6e786d9fe3 = $(`<div id="html_c5839673185ca98b5ab21e6e786d9fe3" style="width: 100.0%; height: 100.0%;"><b>Cluster 3</b><br>ANN demand score: 0.982<br>POIs: 16<br>Deployment phase: Phase 1</div>`)[0];
+                popup_34b5e661e65b7ff4a94502a0189e7d89.setContent(html_c5839673185ca98b5ab21e6e786d9fe3);
+            
+        
+
+        circle_marker_f2417617bb6f5e893d727bc599729230.bindPopup(popup_34b5e661e65b7ff4a94502a0189e7d89)
+        ;
+
+        
+    
+    
+            var circle_marker_10b6f61f1974ceaca447a4745edd3079 = L.circleMarker(
+                [54.62428503333334, 25.06598651111111],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_7604933033f46aaabb53600b17f2aec1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6ef63aadbdf73b1129c75408ee4e526 = $(`<div id="html_f6ef63aadbdf73b1129c75408ee4e526" style="width: 100.0%; height: 100.0%;"><b>Cluster 14</b><br>ANN demand score: 0.972<br>POIs: 9<br>Deployment phase: Phase 1</div>`)[0];
+                popup_7604933033f46aaabb53600b17f2aec1.setContent(html_f6ef63aadbdf73b1129c75408ee4e526);
+            
+        
+
+        circle_marker_10b6f61f1974ceaca447a4745edd3079.bindPopup(popup_7604933033f46aaabb53600b17f2aec1)
+        ;
+
+        
+    
+    
+            var circle_marker_e8cdcbea79270ca9aaba421daea71311 = L.circleMarker(
+                [54.64638095, 25.09644283],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_9e18a91736be630cc10b29ccd260890f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d2b36079fb2d61e17f4ebbce425932e = $(`<div id="html_7d2b36079fb2d61e17f4ebbce425932e" style="width: 100.0%; height: 100.0%;"><b>Cluster 15</b><br>ANN demand score: 0.979<br>POIs: 10<br>Deployment phase: Phase 1</div>`)[0];
+                popup_9e18a91736be630cc10b29ccd260890f.setContent(html_7d2b36079fb2d61e17f4ebbce425932e);
+            
+        
+
+        circle_marker_e8cdcbea79270ca9aaba421daea71311.bindPopup(popup_9e18a91736be630cc10b29ccd260890f)
+        ;
+
+        
+    
+    
+            var circle_marker_da2f45ce6cc793b41f6aad556f23632e = L.circleMarker(
+                [54.769709353125, 25.337185640625],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_65f872a1df655f3bc32aa3cb35e8bc10 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_88247e52cb9dc232cae76094427db935 = $(`<div id="html_88247e52cb9dc232cae76094427db935" style="width: 100.0%; height: 100.0%;"><b>Cluster 9</b><br>ANN demand score: 0.981<br>POIs: 32<br>Deployment phase: Phase 1</div>`)[0];
+                popup_65f872a1df655f3bc32aa3cb35e8bc10.setContent(html_88247e52cb9dc232cae76094427db935);
+            
+        
+
+        circle_marker_da2f45ce6cc793b41f6aad556f23632e.bindPopup(popup_65f872a1df655f3bc32aa3cb35e8bc10)
+        ;
+
+        
+    
+    
+            var circle_marker_70b500e95b68fd92473617d0f1d7a9f2 = L.circleMarker(
+                [54.6902570907563, 25.415236281512605],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_ea861f4b2965d845d2d4f873eef2b20c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0146d4c26d2aceb9ccc683a30a7fb632 = $(`<div id="html_0146d4c26d2aceb9ccc683a30a7fb632" style="width: 100.0%; height: 100.0%;"><b>Cluster 5</b><br>ANN demand score: 0.975<br>POIs: 119<br>Deployment phase: Phase 1</div>`)[0];
+                popup_ea861f4b2965d845d2d4f873eef2b20c.setContent(html_0146d4c26d2aceb9ccc683a30a7fb632);
+            
+        
+
+        circle_marker_70b500e95b68fd92473617d0f1d7a9f2.bindPopup(popup_ea861f4b2965d845d2d4f873eef2b20c)
+        ;
+
+        
+    
+    
+            var circle_marker_17b47c3b952576d3ca8485f879ffc004 = L.circleMarker(
+                [54.69607130909091, 25.37550508181818],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_45c69b561f75164ed28099a0642d993e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc289dff52e5ac66d2861d3ca7f7c01a = $(`<div id="html_fc289dff52e5ac66d2861d3ca7f7c01a" style="width: 100.0%; height: 100.0%;"><b>Cluster 13</b><br>ANN demand score: 0.974<br>POIs: 11<br>Deployment phase: Phase 1</div>`)[0];
+                popup_45c69b561f75164ed28099a0642d993e.setContent(html_fc289dff52e5ac66d2861d3ca7f7c01a);
+            
+        
+
+        circle_marker_17b47c3b952576d3ca8485f879ffc004.bindPopup(popup_45c69b561f75164ed28099a0642d993e)
+        ;
+
+        
+    
+    
+            var circle_marker_0444a53448e5a6021a54a43147e445f2 = L.circleMarker(
+                [54.60576846363636, 25.259995363636367],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_03f2ebb8ba5a92dc3feb8394b662bc47 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98f35f702393b34c9f6c0b3bfc006a29 = $(`<div id="html_98f35f702393b34c9f6c0b3bfc006a29" style="width: 100.0%; height: 100.0%;"><b>Cluster 10</b><br>ANN demand score: 0.948<br>POIs: 22<br>Deployment phase: Phase 1</div>`)[0];
+                popup_03f2ebb8ba5a92dc3feb8394b662bc47.setContent(html_98f35f702393b34c9f6c0b3bfc006a29);
+            
+        
+
+        circle_marker_0444a53448e5a6021a54a43147e445f2.bindPopup(popup_03f2ebb8ba5a92dc3feb8394b662bc47)
+        ;
+
+        
+    
+    
+            var circle_marker_2c0c49938af0470cf97f9c62759bdbc8 = L.circleMarker(
+                [54.77814415142857, 25.27564356285714],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_b7a50db67052d938840915653d8cf041 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_22b23706965511da510ea93184efad55 = $(`<div id="html_22b23706965511da510ea93184efad55" style="width: 100.0%; height: 100.0%;"><b>Cluster 6</b><br>ANN demand score: 0.952<br>POIs: 35<br>Deployment phase: Phase 1</div>`)[0];
+                popup_b7a50db67052d938840915653d8cf041.setContent(html_22b23706965511da510ea93184efad55);
+            
+        
+
+        circle_marker_2c0c49938af0470cf97f9c62759bdbc8.bindPopup(popup_b7a50db67052d938840915653d8cf041)
+        ;
+
+        
+    
+    
+            var circle_marker_40041ef4aea674357823db3c94a38b68 = L.circleMarker(
+                [54.63853069192982, 25.144570991578945],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_cb8ee44861f5300ab610a3cff2a85a0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_05a4546d4e2cb2a27dae8edabd507530 = $(`<div id="html_05a4546d4e2cb2a27dae8edabd507530" style="width: 100.0%; height: 100.0%;"><b>Cluster 2</b><br>ANN demand score: 0.780<br>POIs: 285<br>Deployment phase: Phase 1</div>`)[0];
+                popup_cb8ee44861f5300ab610a3cff2a85a0c.setContent(html_05a4546d4e2cb2a27dae8edabd507530);
+            
+        
+
+        circle_marker_40041ef4aea674357823db3c94a38b68.bindPopup(popup_cb8ee44861f5300ab610a3cff2a85a0c)
+        ;
+
+        
+    
+    
+            var circle_marker_4b03d78c358c55be4686db58d1587723 = L.circleMarker(
+                [54.695813223835465, 25.264147621751565],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_2387058e4b75f94038fbb9aae125b57e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0b455beb8270ff3becdcbefd95f1b4f = $(`<div id="html_c0b455beb8270ff3becdcbefd95f1b4f" style="width: 100.0%; height: 100.0%;"><b>Cluster 0</b><br>ANN demand score: 0.000<br>POIs: 7342<br>Deployment phase: Phase 1</div>`)[0];
+                popup_2387058e4b75f94038fbb9aae125b57e.setContent(html_c0b455beb8270ff3becdcbefd95f1b4f);
+            
+        
+
+        circle_marker_4b03d78c358c55be4686db58d1587723.bindPopup(popup_2387058e4b75f94038fbb9aae125b57e)
+        ;
+
+        
+    
+    
+            var circle_marker_f15e1ff1be49fc569e19a04fc41b6337 = L.circleMarker(
+                [54.728800675, 25.374445249999997],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DDDDDD", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_c98484f8eb57b1d48fb84c8b34072128 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c55f6c346b238d3b1801985cbace8803 = $(`<div id="html_c55f6c346b238d3b1801985cbace8803" style="width: 100.0%; height: 100.0%;"><b>Cluster 1</b><br>ANN demand score: 0.966<br>POIs: 12<br>Deployment phase: Phase 3</div>`)[0];
+                popup_c98484f8eb57b1d48fb84c8b34072128.setContent(html_c55f6c346b238d3b1801985cbace8803);
+            
+        
+
+        circle_marker_f15e1ff1be49fc569e19a04fc41b6337.bindPopup(popup_c98484f8eb57b1d48fb84c8b34072128)
+        ;
+
+        
+    
+    
+            var circle_marker_668236513a253d408de83671b095180b = L.circleMarker(
+                [54.66230289999999, 25.341964175],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#555555", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_112003c3046d2e93fb7fd2df2a5df8f6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d6b7dddfbbbdd4d233da5b448799c82f = $(`<div id="html_d6b7dddfbbbdd4d233da5b448799c82f" style="width: 100.0%; height: 100.0%;"><b>Cluster 4</b><br>ANN demand score: 0.976<br>POIs: 12<br>Deployment phase: Phase 2</div>`)[0];
+                popup_112003c3046d2e93fb7fd2df2a5df8f6.setContent(html_d6b7dddfbbbdd4d233da5b448799c82f);
+            
+        
+
+        circle_marker_668236513a253d408de83671b095180b.bindPopup(popup_112003c3046d2e93fb7fd2df2a5df8f6)
+        ;
+
+        
+    
+    
+            var circle_marker_48b217fc141a6ec0d08347861f8d5e62 = L.circleMarker(
+                [54.7819352, 25.35565178],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DDDDDD", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_f2822ebc344cdda7c95380e9606838a6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2a1622e93b93a1146b76b809c8c7d52 = $(`<div id="html_b2a1622e93b93a1146b76b809c8c7d52" style="width: 100.0%; height: 100.0%;"><b>Cluster 12</b><br>ANN demand score: 0.970<br>POIs: 10<br>Deployment phase: Phase 3</div>`)[0];
+                popup_f2822ebc344cdda7c95380e9606838a6.setContent(html_b2a1622e93b93a1146b76b809c8c7d52);
+            
+        
+
+        circle_marker_48b217fc141a6ec0d08347861f8d5e62.bindPopup(popup_f2822ebc344cdda7c95380e9606838a6)
+        ;
+
+        
+    
+    
+            var circle_marker_95f194484d62c37b16f87646ae0786e2 = L.circleMarker(
+                [54.67057711818182, 25.359824363636367],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#DDDDDD", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_0441527a44874445d3377adc5c209498 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf661e32aba2f2b31adacf619d8c0f0e = $(`<div id="html_bf661e32aba2f2b31adacf619d8c0f0e" style="width: 100.0%; height: 100.0%;"><b>Cluster 11</b><br>ANN demand score: 0.959<br>POIs: 11<br>Deployment phase: Phase 3</div>`)[0];
+                popup_0441527a44874445d3377adc5c209498.setContent(html_bf661e32aba2f2b31adacf619d8c0f0e);
+            
+        
+
+        circle_marker_95f194484d62c37b16f87646ae0786e2.bindPopup(popup_0441527a44874445d3377adc5c209498)
+        ;
+
+        
+    
+    
+            var circle_marker_ff337064fae681ac2e0a7059958edc8b = L.circleMarker(
+                [54.69817162857142, 25.4309288],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#555555", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_f1f4d009e3313bf69a650fcf60eef8fb);
+        
+    
+        var popup_bb1bd9587629dde36a4c2118907e1526 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c0ec014f639d29826fef0e21fd5ed06 = $(`<div id="html_5c0ec014f639d29826fef0e21fd5ed06" style="width: 100.0%; height: 100.0%;"><b>Cluster 8</b><br>ANN demand score: 0.984<br>POIs: 7<br>Deployment phase: Phase 2</div>`)[0];
+                popup_bb1bd9587629dde36a4c2118907e1526.setContent(html_5c0ec014f639d29826fef0e21fd5ed06);
+            
+        
+
+        circle_marker_ff337064fae681ac2e0a7059958edc8b.bindPopup(popup_bb1bd9587629dde36a4c2118907e1526)
+        ;
+
+        
+    
+</script>
+</html>

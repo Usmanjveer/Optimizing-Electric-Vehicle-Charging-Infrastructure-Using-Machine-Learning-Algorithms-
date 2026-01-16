@@ -1,0 +1,6 @@
+K selected: 11
+Best GA fitness: 9.3867
+Sum demand_ann (selected): 9.5427
+Mean demand_ann: 0.8675
+Mean distance to existing EVCS: 1497.11 m
+Minimum inter-station distance: 1498.68 m
